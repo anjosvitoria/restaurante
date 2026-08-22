@@ -3,6 +3,7 @@ package com.anjosdev.restaurante.domain.entity;
 import com.anjosdev.restaurante.domain.enums.StatusPedido;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -16,6 +17,7 @@ public class Pedido {
     private Long id;
 
     @Column(name = "data_abertura") //igual na criação da tabela
+    @CreationTimestamp     //faz a data ser preenchida quando a entidade for usada
     private LocalDateTime dataAbertura;
 
     @Column(name = "data_fechamento") //igual na criação da tabela
@@ -30,7 +32,4 @@ public class Pedido {
     @JoinColumn(name = "mesa_id")
     private Mesa mesa;
 
-    public void prePersist() {
-        this.dataAbertura = LocalDateTime.now();
-    }
 }
