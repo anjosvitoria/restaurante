@@ -30,7 +30,6 @@ public class Produto {
     @Column(name = "tempo_preparo_minutos")
     private Integer tempoPreparoMinutos;
 
-    @ManyToOne(fetch = FetchType.LAZY)
     @Column(name = "criado_em")
     @CreationTimestamp
     private LocalDateTime criadoEm;

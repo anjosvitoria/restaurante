@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "mesa")
+@Table(name = "mesas")
 @Data
 public class Mesa {
 

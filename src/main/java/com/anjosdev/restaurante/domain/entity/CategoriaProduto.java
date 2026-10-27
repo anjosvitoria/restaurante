@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "categorias_produto")
+@Table(name = "categorias_produtos")
 @Data
 public class CategoriaProduto {
     @Id
@@ -13,6 +13,7 @@ public class CategoriaProduto {
 
     private String nome;
 
+    @Column(name = "ativa")
     private Boolean ativo = true;
 
 }

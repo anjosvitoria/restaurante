@@ -1,8 +1,8 @@
 CREATE TABLE mesas(
     id BIGSERIAL PRIMARY KEY,
     numero INTEGER NOT NULL UNIQUE,
-    descriacao VARCHAR(100),
-    caacidade INTEGER NOT NULL DEFAULT 4,
+    descricao VARCHAR(100),
+    capacidade INTEGER NOT NULL DEFAULT 4,
     status VARCHAR(20) NOT NULL DEFAULT 'LIVRE',
     CHECK (status IN ('LIVRE', 'OCUPADO', 'RESERVADO', 'INATIVA'))
 );
@@ -19,7 +19,7 @@ CREATE TABLE produtos(
     nome VARCHAR(150) NOT NULL,
     preco NUMERIC(10, 2) NOT NULL CHECK (preco >= 0),
     disponivel BOOLEAN NOT NULL DEFAULT TRUE,
-    tempo_preparo_minutos INTERGER,
+    tempo_preparo_minutos INTEGER,
     criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     atualizado_em TIMESTAMP
 );
@@ -36,22 +36,22 @@ CREATE TABLE pedidos (
              CHECK (status IN ('ABERTO', 'EM PREPARO', 'PRONTO', 'ENTREGUE', 'FECHADO', 'CANCELADO'))
 );
 
-CREATE INDEX idx_produtos_mesa ON produtos(mesa_id);
-CREATE INDEX ids_produtos_status ON produtos(status);
-CREATE INDEX idx_produtos_data_abertura ON produtos(data_abertura);
+CREATE INDEX idx_pedidos_mesa ON pedidos(mesa_id);
+CREATE INDEX idx_pedidos_status ON pedidos(status);
+CREATE INDEX idx_pedidos_data_abertura ON pedidos(data_abertura);
 
 CREATE TABLE pedidos_itens(
         id BIGSERIAL PRIMARY KEY,
         pedidos_id BIGINT NOT NULL REFERENCES pedidos(id),
         produtos_id BIGINT NOT NULL REFERENCES produtos(id),
-        quantidade INTERVAL NOT NULL CHECK (quantidade > 0),
+        quantidade INTEGER NOT NULL CHECK (quantidade > 0),
         preco_unitarios NUMERIC(10, 2) NOT NULL CHECK (preco_unitarios >= 0),
         observacao TEXT,
         status VARCHAR(30) NOT NULL DEFAULT 'PENDENTE',
         CHECK (status IN ('ABERTO', 'EM_PREPARO', 'PRONTO', 'ENTREGUE', 'FECHADO', 'CANCELADO'))
 );
 
-CREATE INDEX idx_produtos_pedido ON pedidos_itens(pedido_id);
+CREATE INDEX idx_produtos_pedido ON pedidos_itens(pedidos_id);
 CREATE INDEX ids_produtos_produto ON pedidos_itens(produtos_id);
 CREATE INDEX idx_produtos_status ON pedidos_itens(status);
 
@@ -64,11 +64,11 @@ CREATE TABLE pagamentos(
                 codigo_transacao_externa VARCHAR(100),
                 data_pagamento TIMESTAMP,
                 criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-                CHECK (forma_pagamento IN ('DINHERO', 'CARTAO_CREDITO', 'CARTAO_DEBITO', 'PIX')),
+                CHECK (forma_pagamento IN ('DINHEIRO', 'CARTAO_CREDITO', 'CARTAO_DEBITO', 'PIX')),
                 CHECK (status IN ('PAGO', 'PENDENTE', 'CANCELADO'))
 );
 
-CREATE INDEX idx_pagamentos_pedido ON pagamentos(pedido_id);
+CREATE INDEX idx_pagamentos_pedido ON pagamentos(pedidos_id);
 CREATE INDEX idx_pagamentos_status ON pagamentos(status);
 
 CREATE TABLE fechamentos_conta(

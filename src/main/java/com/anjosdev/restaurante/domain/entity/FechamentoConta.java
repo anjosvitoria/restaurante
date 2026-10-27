@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "fechamentos_contas")
+@Table(name = "fechamentos_conta")
 @Data
 public class FechamentoConta {
     @Id
