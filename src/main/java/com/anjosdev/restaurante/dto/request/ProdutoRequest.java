@@ -19,7 +19,7 @@ public record ProdutoRequest(
         return produto;
     }
 
-    private void preencher(Produto produto, CategoriaProduto categoriaProduto){
+    public void preencher(Produto produto, CategoriaProduto categoriaProduto){
         produto.setNome(nome);
         produto.setPreco(preco);
         produto.setDisponivel(disponivel != null ? disponivel : true);
